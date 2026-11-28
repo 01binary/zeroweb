@@ -1,9 +1,9 @@
 ---
 title: Str1ker
-description: A four-armed robotic drummer with stereoscopic infrared vision
+description: A human size, open-source mech integrated with Robot Operating System.
 image: ./images/drumming-robot.png
 author: Valeriy Novytskyy
-date: 2019-08-10
+date: 2026-08-20
 location: ^H Hackerspace
 tags:
   [
@@ -21,9 +21,9 @@ import Gallery from '../components/Gallery';
 
 ## overview
 
-Str1ker is a robotic drummer built with a combination of metal casting, 3D printing, CNC machining, sheet metal fabrication and pre-made components. Performance, movement, and facial expressions are controlled by MIDI, and the position of each drum is determined by using a night-vision stereo camera.
+Str1ker is a robotic drummer built with a combination of metal casting, 3D printing, CNC machining, sheet metal fabrication and pre-made components.
 
-![str1ker logo](./images/drumming-robot-logo.png)
+`youtube:https://www.youtube.com/embed/9n-nx7LwbT4?si=KnNq-Y1_ZgBZI_dP`
 
 For this project my goal is to learn [::ROS](https://www.ros.org/), create parts that look organic by using Generative Design functionality in [Autodesk Inventor](https://www.autodesk.com/products/inventor/), get experience with [Raspberry Pi 4](https://www.adafruit.com/product/4296) micro-controller, modern servos and linear actuators, and finally build a robotic drummer for my [neurometal](https://www.youtube.com/playlist?list=PL2ZwTvIdYJGJxl1kszP3a_z6O4DcHwvok) band.
 

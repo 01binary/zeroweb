@@ -1,10 +1,27 @@
-import styled from 'styled-components';
+import React, { FC } from 'react';
+import styled, { createGlobalStyle } from 'styled-components';
 import { MOBILE } from '../../constants';
+import { lightTheme } from '../../theme';
 import Hello from '../../images/hello.svg';
 
 const HELLO_DURATION = 1;
 
-const HelloAnimation = styled(Hello)`
+/*
+  The paw frames are <symbol>s rendered through <use>, whose contents live in a
+  shadow tree. Scoped descendant selectors (.sc-xyz .fill-opaque) don't reach
+  into it, so the paw uses its own classes styled with global single-class rules.
+*/
+const PawStyle = createGlobalStyle`
+  .hello-fill {
+    fill: ${lightTheme.backgroundColor};
+  }
+
+  .hello-stroke {
+    stroke: ${lightTheme.foregroundColor};
+  }
+`;
+
+const HelloSvg = styled(Hello)`
   position: absolute;
   left: 0;
   top: ${(props) => props.theme.spacing};
@@ -13,6 +30,53 @@ const HelloAnimation = styled(Hello)`
   @media (max-width: ${MOBILE}) {
     position: initial;
     margin-bottom: ${(props) => props.theme.spacingHalf};
+  }
+
+  /* Freeze cat to light theme colors regardless of dark mode.
+     #cloud (.fill-background--light) is intentionally not overridden
+     so it keeps following the page theme. */
+  .fill-none {
+    fill: none;
+  }
+
+  .fill-opaque {
+    fill: ${lightTheme.backgroundColor};
+  }
+
+  .fill-secondary {
+    fill: ${lightTheme.secondaryTextColor};
+  }
+
+  .fill-alwaysdark {
+    fill: ${lightTheme.alwaysDarkColor};
+  }
+
+  .fill-background--medium {
+    fill: #b7b7b7;
+  }
+
+  .stroke-foreground {
+    stroke: ${lightTheme.foregroundColor};
+  }
+
+  .stroke-secondary {
+    stroke: ${lightTheme.secondaryTextColor};
+  }
+
+  .stroke-border {
+    stroke: ${lightTheme.borderColor};
+  }
+
+  .stroke-focus {
+    stroke: ${lightTheme.focusColor};
+  }
+
+  .stroke-primary {
+    stroke: ${lightTheme.primaryColor};
+  }
+
+  .stroke-alternate {
+    stroke: ${lightTheme.secondaryColor};
   }
 
   #arm1 {
@@ -430,5 +494,12 @@ const HelloAnimation = styled(Hello)`
     }
   }
 `;
+
+const HelloAnimation: FC = () => (
+  <>
+    <PawStyle />
+    <HelloSvg />
+  </>
+);
 
 export default HelloAnimation;

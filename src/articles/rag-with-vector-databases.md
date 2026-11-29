@@ -77,7 +77,7 @@ The next few sections will demonstrate how to setup a *Chroma* database locally,
 
 The same steps are then repeated with a hosted *Pinecone* database to prepare you for deploying your solution to production.
 
-> The Python code snippets in this tutorial are from the [vector](https://github.com/01binary/vector) companion repository included with this tutorial. The `main` branch contains the code for using *Chroma* database locally, and `pinecone` branch contains the code for using the serverless *Pinecone* database with an API key.
+> The Python code snippets in this tutorial are from the [vector](https://github.com/01binary/vector) companion repository. The `main` branch demonstrates using *Chroma* database locally, and `pinecone` branch demonstrates using the serverless *Pinecone* database with an API key. The sample application on `readwrite` branch gives an agent ability to remember facts.
 
 ## chunking
 

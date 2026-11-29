@@ -21,11 +21,13 @@ import Gallery from '../components/Gallery';
 
 ## overview
 
-Str1ker is a robotic drummer built with a combination of metal casting, 3D printing, CNC machining, sheet metal fabrication and pre-made components.
+Striker is a human-scale teleoperated mech built with metal casting, CNC machining, 3D printing, sheet metal parts, and tube frame chassis.
+
+This open-source educational project features custom electronics and [Robot Operating System](https://www.ros.org/) integration, demonstrating how to design and build a large robot that combines mobility, sensing, and manipulation.
 
 `youtube:https://www.youtube.com/embed/9n-nx7LwbT4?si=KnNq-Y1_ZgBZI_dP`
 
-For this project my goal is to learn [::ROS](https://www.ros.org/), create parts that look organic by using Generative Design functionality in [Autodesk Inventor](https://www.autodesk.com/products/inventor/), get experience with [Raspberry Pi 4](https://www.adafruit.com/product/4296) micro-controller, modern servos and linear actuators, and finally build a robotic drummer for my [neurometal](https://www.youtube.com/playlist?list=PL2ZwTvIdYJGJxl1kszP3a_z6O4DcHwvok) band.
+The robot moves on a mecanum base, articulates its head and arms, and visualizes live lidar and RGB-D perception in Robot Visualization tool (RViz). The arms terminate in solenoid end-effectors, suitable for a variety of manipulation tasks.
 
 <Gallery>
   <img alt="body" src="./images/drumming-robot-body.png"/>

@@ -56,8 +56,8 @@ const useGoogle = (
     new Promise<boolean>((resolve, reject) => {
       loadScript('googleapi', 'https://apis.google.com/js/platform.js')
         .then(() => {
-          if (!gapi) {
-            console.error('google api failed to load, cannot initialize');
+          if (typeof gapi === 'undefined' || !gapi) {
+            reject(new Error('google api failed to load, cannot initialize'));
             return;
           }
 
@@ -67,17 +67,21 @@ const useGoogle = (
                 client_id:
                   '607582139301-klco132g4ffrvf7mbs7dutcilbqln8vc.apps.googleusercontent.com',
               })
-              .then(() => {
-                const guser = gapi.auth2.getAuthInstance().currentUser.get();
+              // GoogleAuth.then(onInit, onError) is not a real Promise:
+              // init failures are only reported through onError.
+              .then(
+                () => {
+                  const guser = gapi.auth2.getAuthInstance().currentUser.get();
 
-                if (guser.isSignedIn()) {
-                  handleLogin(guser);
-                  resolve(true);
-                } else {
-                  resolve(false);
-                }
-              })
-              .catch((error) => reject(error));
+                  if (guser.isSignedIn()) {
+                    handleLogin(guser);
+                    resolve(true);
+                  } else {
+                    resolve(false);
+                  }
+                },
+                (error) => reject(error)
+              );
           });
         })
         .catch((error) => reject(error));

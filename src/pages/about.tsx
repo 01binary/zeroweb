@@ -110,23 +110,137 @@ const About: FC<PageQuery> = ({ data }) => (
         <Dates>Mar 2023 – Present</Dates>
         <Location>Remote</Location>
         <Stack>
-          react, docker, azure, asp.net core, sql server
+          javascript, react, asp.net core, azure, sql server, model context
+          protocol, langgraph, pinecone
         </Stack>
         <Summary>
           <p>
-            Growing `team capacity` by proposing and making `software architecture`
-            and `design` improvements to `ship features faster`.
+            Leading the company's `transition to AI` while delivering more than
+            a third of the team's work. Built `MCP servers` and `multi-agent`
+            workflows, and researched `RAG` with `vector databases` and
+            `LangGraph` to bring `AI integration` into a health care
+            product.
           </p>
           <p>
-            Writing `documentation` and recording `training` materials to facilitate a
-            welcoming onboarding experience. Working `one-on-one` with engineers
-            to invest in their success, and improve any `company dynamics`
-            obstructing `efficient delivery`.
+            Grew the team's output `2.4x` (from `18` to `43` stories and bugs a
+            month) through six `process` and `AI initiatives`, while items
+            finished `32% faster` and delivery became `29% more predictable`.
+            Defects opened per item shipped fell `62%`.
+          </p>
+          <p>
+            Wrote `50%` of the code in the four core repositories and `53%` of
+            the unit tests. Resolved `42%` of customer `production issues`, more
+            than any other engineer.
+          </p>
+          <p>
+            Published `114` technical pages viewed more than `2,750` times, and
+            worked `one-on-one` with engineers to invest in their success.
           </p>
         </Summary>
+        <Details>
+          <p>
+            Closed `472` of the team's `1,371` stories and bugs, growing from
+            `30%` of the team's output in 2023 to `40%` in 2026, while finishing
+            work `54% faster` with `33%` less variability.
+          </p>
+          <p>
+            Prototyped and rolled out a `Model Context Protocol` (`MCP`) server
+            usable from `Claude`, Claude Desktop, and `LM Studio`, so
+            developers, product owners, and QA can ask an AI agent about
+            application data instead of searching large JSON and CSV files or
+            clicking through admin portals. Users sign in with the same `OAuth`
+            flow as the web apps, and `MCP Apps` widgets render anatomy regions
+            in the chat.
+          </p>
+          <p>
+            Proposed and partly built `AI-assisted` patient case creation from
+            physician `dictation`: a `planning agent` and a `drafting agent`, a
+            drafts API, schema descriptions so
+            agents understand dynamic form constraints, and `human review` at
+            every step before anything touches a real patient case.
+          </p>
+          <p>
+            Researched `retrieval-augmented generation` (`RAG`) with `vector
+            databases` and ran a training session on building a document search
+            index and answering questions over it.
+          </p>
+          <p>
+            Published the research as a tutorial,
+            [Retrieval Augmented Generation](/articles/rag-with-vector-databases),
+            covering `chunking`, `embedding`, indexing and semantic retrieval
+            with `Chroma` locally and serverless `Pinecone` in production. It
+            builds a `RAG` chat bot in `React` that cites its sources, and an
+            agent with `long-term memory` that saves facts to the vector
+            database, orchestrated as a stateful workflow with `LangGraph`
+            supporting retrieval and `tool calls`.
+          </p>
+          <p>
+            Built `MCP` servers for chat and speech with `Whisper`
+            speech-to-text and `Piper` text-to-speech, and chat UIs on
+            `OpenAI-compatible` APIs so the same integration runs on local
+            models served by `llama.cpp` in development and `Hugging Face
+            Inference Endpoints` in production.
+          </p>
+          <p>
+            Prototyped a `Keras`/`TensorFlow` neural network with `LSTM` cells
+            to predict billing codes from procedures performed on a patient.
+          </p>
+          <p>
+            Published a tutorial with a companion 1-hour video,
+            [LLM Fine-Tuning and Integration](/articles/ai-integration),
+            walking engineers new to AI through evaluating models with
+            `few-shot prompts`, integrating them with `tool calling`,
+            `structured output`, and a `C#` `MCP` server, `fine-tuning` Gemma 3
+            with `Unsloth` and `LoRA` adapters, and deploying to `Hugging Face
+            Inference Endpoints`.
+          </p>
+          <p>
+            Led the `LLM Working Group` and wrote the company-wide `AI
+            strategy`, generative AI usage guidelines, and recorded setup
+            walkthroughs for connecting AI agents to company systems.
+          </p>
+          <p>
+            Introduced `Cursor` and `Agent Skills` to automate repetitive
+            development work, with case studies showing `30–50%` shorter story
+            execution. Led Product's adoption of AI for writing stories and test
+            scenarios: median time from story creation to ready for development
+            fell from `86` days in 2025 to `29` in 2026.
+          </p>
+          <p>
+            Introduced delivery `KPIs`, a recurring `process improvement`
+            meeting, and `post-mortems` that brought Product, UX, Development,
+            and Project Management together to close requirements and hand-off
+            gaps between teams.
+          </p>
+          <p>
+            Standardized the forms at the core of the product with reusable
+            `React` components and moved business rules from code into data,
+            leading to a `no-code form designer`. Designed `server-side
+            rendering` of graphical PDF reports to replace headless-browser
+            screenshots.
+          </p>
+          <p>
+            Wrote `2,869` of the `5,381` unit tests: `2,205`
+            frontend tests with `Jest` and `664` backend tests with `MSTest`.
+          </p>
+          <p>
+            Took part in the weekly `on-call` rotation, deployments, and
+            disaster response drills, fixing customer-reported production
+            issues within `SLA` without exposing protected health information
+            (`PHI`).
+          </p>
+        </Details>
         <Keywords>
           agile, scrum, technical writing, node.js, azure devops, bitbucket,
-          representational state transfer, eslint, storybook
+          representational state transfer, eslint, storybook, artificial
+          intelligence, ai, machine learning, ml, llm, large language models,
+          model context protocol, retrieval augmented generation, rag, vector
+          database, chroma, pinecone, embeddings, semantic search, long-term
+          memory, langchain, agents, agentic, claude, cursor, hugging face,
+          lm studio, fine-tuning, lora, unsloth, gemma, gguf, tool calling,
+          structured output, few-shot prompting, kaggle, keras, tensorflow,
+          prompt engineering,
+          oauth, hipaa, mentoring, leadership, kpi, post-mortem
         </Keywords>
       </Experience>
 

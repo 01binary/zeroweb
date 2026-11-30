@@ -1,5 +1,5 @@
 ---
-title: PID Control
+title: Control Design with PID Controllers
 description: Learn how to design Proportional-Integral-Derivative controllers and build your own robotics servo-motor!
 image: ./images/pid-control-design.png
 author: Valeriy Novytskyy

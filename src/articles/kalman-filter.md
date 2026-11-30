@@ -1,5 +1,5 @@
 ---
-title: Kalman Filter
+title: Signal Processing with Kalman Filter
 description: Learn about this widely used signal processing algorithm capable of overcoming measurement noise in real time.
 image: ./images/kalman-filter.png
 author: Valeriy Novytskyy

@@ -1,5 +1,5 @@
 ---
-title: AI integration
+title: LLM Fine-Tuning and Integration
 description: Train your own AI model this weekend, then wire it into the software you built!
 image: ./images/ai-integration.png
 author: Valeriy Novytskyy
@@ -18,7 +18,16 @@ tags:
 
 Modern chat bots are powered by *large language models* (LLMs). These models can understand and generate human language, making them ideal for conversational tasks.
 
-Instead of training an LLM from scratch (a costly and time-intensive process), we start with an existing *pre-trained* model and adapt it to our needs. This process is known as *fine-tuning*.
+This article covers the two essential techniques for building AI applications:
+
++ **Integration** connects a model to your application with *Tool Calling*, *Structured Output*, or *Model Context Protocol* (MCP), letting it retrieve information and perform actions.
++ **Fine-tuning** adapts a model to your use case, locking in the desired behavior for reliable performance in production.
+
+*Retrieval Augmented Generation* (RAG), which gives AI agents long-term memory with a vector database, is covered separately in a [follow-up article](./rag-with-vector-databases.md).
+
+We start with integration, which only requires prompts and API requests, then move on to datasets and training.
+
+Both begin with an existing *pre-trained* model instead of training an LLM from scratch, which is a costly and time-intensive process.
 
 ### pre-training
 
@@ -28,7 +37,7 @@ The [Build a Large Language Model (From Scratch)](https://www.amazon.com/Build-L
 
 ![Build a Large Language Model From Scratch Book](./images/ai-integration-llm-book.png)
 
-This tutorial is designed to help you integrate an LLM chat bot into your application as quickly as possible.
+This tutorial skips pre-training to get you from a downloaded model to an integrated, fine-tuned chat bot as quickly as possible.
 
 An [Inventory application integrated with AI](https://github.com/01binary/inventory-llm) is included with this article as a companion example:
 

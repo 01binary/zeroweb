@@ -1,5 +1,5 @@
 ---
-title: Inverse Kinematics
+title: Inverse Kinematics for Robot Arms
 description: Learn how to position the joints on your robot to reach any point in space with Inverse Kinematics.
 image: ./images/inverse-kinematics.png
 author: Valeriy Novytskyy

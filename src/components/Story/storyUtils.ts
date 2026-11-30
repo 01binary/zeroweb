@@ -32,6 +32,9 @@ import AzureMLIcon from '../../images/tool-azureml.svg';
 import DockerIcon from '../../images/tool-docker.svg';
 import LessIcon from '../../images/tool-less.svg';
 import JestIcon from '../../images/tool-jest.svg';
+import LangGraphIcon from '../../images/tool-langgraph.svg';
+import McpIcon from '../../images/tool-mcp.svg';
+import PineconeIcon from '../../images/tool-pinecone.svg';
 
 // Replace double spaces with markdown paragraphs
 export const PARAGRAPH_SEPARATOR = '\r\n\r\n';
@@ -134,4 +137,7 @@ export const STACK_ICONS: Record<string, FC<IconProps>> = {
   less: LessIcon,
   terraform: TerraformIcon,
   storybook: StorybookIcon,
+  langgraph: LangGraphIcon,
+  'model context protocol': McpIcon,
+  pinecone: PineconeIcon,
 };

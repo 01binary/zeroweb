@@ -23,7 +23,7 @@ This article covers the two essential techniques for building AI applications:
 + **Integration** connects a model to your application with *Tool Calling*, *Structured Output*, or *Model Context Protocol* (MCP), letting it retrieve information and perform actions.
 + **Fine-tuning** adapts a model to your use case, locking in the desired behavior for reliable performance in production.
 
-*Retrieval Augmented Generation* (RAG), which gives AI agents long-term memory with a vector database, is covered separately in a [follow-up article](./rag-with-vector-databases.md).
+*Retrieval Augmented Generation* (RAG), which gives AI agents long-term memory with a vector database, is covered separately in a [follow-up article](https://www.01binary.us/articles/rag-with-vector-databases).
 
 We start with integration, which only requires prompts and API requests, then move on to datasets and training.
 

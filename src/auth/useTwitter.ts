@@ -12,6 +12,7 @@
 import axios from 'axios';
 import queryString from 'query-string';
 import {
+  ResumeLogin,
   Providers,
   SetUserHandler,
   SetErrorHandler,
@@ -150,12 +151,12 @@ const useTwitter = (
       });
   };
 
-  const twitterInit = (): Promise<boolean> => (
+  const twitterInit = (): Promise<ResumeLogin | null> => (
     new Promise((resolve, reject) => {
       try {
         const twitterCookie = getTwitterCookie();
         if (!twitterCookie) {
-          resolve(false);
+          resolve(null);
           return;
         }
       
@@ -166,14 +167,13 @@ const useTwitter = (
         } = twitterCookie;
       
         if (access_token) {
-          handleLogin(access_token, access_token_secret);
-          resolve(true);
+          resolve(() => handleLogin(access_token, access_token_secret));
           return;
         } else if (oauth_token) {
           deleteTwitterCookie();
         }
 
-        resolve(false);
+        resolve(null);
       } catch (error) {
         reject(error);
       }

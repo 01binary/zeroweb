@@ -13,6 +13,7 @@ import dayjs from 'dayjs';
 import loadScript from './loadScript';
 import { authenticate } from './cognito';
 import {
+  ResumeLogin,
   Providers,
   SetCredentialsHandler,
   SetErrorHandler,
@@ -52,8 +53,8 @@ const useGoogle = (
       });
   };
 
-  const googleInit = (): Promise<boolean> =>
-    new Promise<boolean>((resolve, reject) => {
+  const googleInit = (): Promise<ResumeLogin | null> =>
+    new Promise<ResumeLogin | null>((resolve, reject) => {
       loadScript('googleapi', 'https://apis.google.com/js/platform.js')
         .then(() => {
           if (typeof gapi === 'undefined' || !gapi) {
@@ -74,10 +75,9 @@ const useGoogle = (
                   const guser = gapi.auth2.getAuthInstance().currentUser.get();
 
                   if (guser.isSignedIn()) {
-                    handleLogin(guser);
-                    resolve(true);
+                    resolve(() => handleLogin(guser));
                   } else {
-                    resolve(false);
+                    resolve(null);
                   }
                 },
                 (error) => reject(error)

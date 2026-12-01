@@ -38,4 +38,7 @@ export type User = {
 
 export type SetUserHandler = (user: User) => void;
 export type SetErrorHandler = (message: string) => void;
+// Resumes an existing social login session (exchanges its token for AWS credentials)
+export type ResumeLogin = () => void;
+
 export type SetCredentialsHandler = (credentials: AWSSignature) => void;

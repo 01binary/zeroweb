@@ -12,6 +12,7 @@
 import axios from 'axios';
 import queryString from 'query-string';
 import {
+  ResumeLogin,
   Providers,
   SetUserHandler,
   SetErrorHandler,
@@ -140,26 +141,25 @@ const useGitHub = (
       });
   };
 
-  const gitHubInit = (): Promise<boolean> =>
+  const gitHubInit = (): Promise<ResumeLogin | null> =>
     new Promise((resolve, reject) => {
       try {
         const gitHubCookie = getGitHubCookie();
         if (!gitHubCookie) {
-          resolve(false);
+          resolve(null);
           return;
         }
 
         const { access_token, refresh_token } = gitHubCookie;
 
         if (access_token) {
-          handleLogin(access_token, refresh_token);
-          resolve(true);
+          resolve(() => handleLogin(access_token, refresh_token));
           return;
         } else {
           deleteGitHubCookie();
         }
 
-        resolve(false);
+        resolve(null);
       } catch (error) {
         reject(error);
       }

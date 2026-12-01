@@ -12,6 +12,7 @@
 import dayjs from 'dayjs';
 import loadScript from './loadScript';
 import {
+  ResumeLogin,
   Providers,
   SetCredentialsHandler,
   SetErrorHandler,
@@ -51,12 +52,18 @@ const useFacebook = (
 
       FB.api(
         '/me?fields=name,picture',
-        ({
-          name,
-          picture: {
-            data: { url },
-          },
-        }) => {
+        (response) => {
+          if (!response || response.error) {
+            console.error('Facebook profile request failed', response?.error);
+            setError(
+              'Could not sign in with your Facebook account, please try again later!'
+            );
+            return;
+          }
+
+          const { name } = response;
+          const url = response.picture?.data?.url;
+
           authenticate(Providers.Facebook, token)
             .then((awsSignature) => {
               console.debug({ provider: Providers.Facebook, name, awsSignature })
@@ -81,7 +88,7 @@ const useFacebook = (
     }
   };
 
-  const facebookInit = (): Promise<boolean> =>
+  const facebookInit = (): Promise<ResumeLogin | null> =>
     new Promise((resolve, reject) => {
       loadScript('facebookapi', 'https://connect.facebook.net/en_US/sdk.js')
         .then(() => {
@@ -95,11 +102,11 @@ const useFacebook = (
           });
 
           FB.getLoginStatus((res) => {
-            if (res && res.status !== 'unknown') {
-              handleLogin(res);
-              resolve(true);
+            // 'not_authorized' = signed into Facebook but not into this app
+            if (res && res.status === LoginStatus.Connected) {
+              resolve(() => handleLogin(res));
             } else {
-              resolve(false);
+              resolve(null);
             }
           });
         })

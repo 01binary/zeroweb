@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { authenticate } from '../auth/cognito';
 import {
   Providers,
+  ResumeLogin,
   SetCredentialsHandler,
   SetUserHandler,
   User,
@@ -18,21 +19,21 @@ const PROVIDER_INIT_TIMEOUT_MS = 5000;
 
 const withTimeout = (
   name: string,
-  init: () => Promise<boolean>
-): Promise<boolean> =>
-  new Promise<boolean>((resolve) => {
+  init: () => Promise<ResumeLogin | null>
+): Promise<ResumeLogin | null> =>
+  new Promise<ResumeLogin | null>((resolve) => {
     const timer = setTimeout(() => {
       console.warn(`${name} auth did not initialize in time, skipping`);
-      resolve(false);
+      resolve(null);
     }, PROVIDER_INIT_TIMEOUT_MS);
 
     Promise.resolve()
       .then(init)
       .then(
-        (result) => resolve(result),
+        (resume) => resolve(resume),
         (error) => {
           console.error(`${name} auth failed to initialize`, error);
-          resolve(false);
+          resolve(null);
         }
       )
       .finally(() => clearTimeout(timer));
@@ -49,12 +50,31 @@ export const useLogin = (
   // late-arriving guest credentials never overwrite a signed-in session.
   const hasSocialCredentials = useRef(false);
 
+  // Guest credentials let anyone read comments. They are requested on every
+  // page load regardless of social login state, so a provider that hangs or
+  // fails (blocked SDK, revoked app, expired token) can never block comments.
+  const requestGuestCredentials = useCallback(() => {
+    authenticate(null, null, null)
+      .then((guestCredentials) => {
+        console.debug({ guestCredentials });
+        if (!hasSocialCredentials.current) setCredentialsRaw(guestCredentials);
+      })
+      .catch((error) => console.error('guest authentication failed', error));
+  }, [setCredentialsRaw]);
+
   const setCredentials = useCallback(
     (credentials) => {
-      hasSocialCredentials.current = !!credentials;
-      setCredentialsRaw(credentials);
+      if (credentials) {
+        hasSocialCredentials.current = true;
+        setCredentialsRaw(credentials);
+      } else {
+        // Logged out: fall back to guest so comments keep working
+        hasSocialCredentials.current = false;
+        setCredentialsRaw(null);
+        requestGuestCredentials();
+      }
     },
-    [setCredentialsRaw]
+    [setCredentialsRaw, requestGuestCredentials]
   );
 
   const { facebookInit, facebookLogin, facebookLogout } = useFacebook(
@@ -82,25 +102,36 @@ export const useLogin = (
   );
 
   useEffect(() => {
+    requestGuestCredentials();
+
+    // Start all provider checks in parallel, then resume only the
+    // highest-priority session (Facebook > Google > Twitter > GitHub) so a
+    // user signed into several providers doesn't trigger competing logins.
+    // Awaiting in priority order resumes as soon as the winner is known,
+    // without waiting on slower lower-priority providers.
     const initProviders = async (): Promise<boolean> => {
-      if (await withTimeout('Facebook', facebookInit)) return true;
-      if (await withTimeout('Google', googleInit)) return true;
-      if (await withTimeout('Twitter', twitterInit)) return true;
-      if (await withTimeout('GitHub', gitHubInit)) return true;
+      const checks = [
+        withTimeout('Facebook', facebookInit),
+        withTimeout('Google', googleInit),
+        withTimeout('Twitter', twitterInit),
+        withTimeout('GitHub', gitHubInit),
+      ];
+
+      for (const check of checks) {
+        const resume = await check;
+        if (resume) {
+          resume();
+          return true;
+        }
+      }
+
       return false;
     };
 
     initProviders()
-      .then((hasSocialAccount) => {
-        if (hasSocialAccount) return;
-        console.debug({ hasSocialAccount });
-        return authenticate(null, null, null).then((guestCredentials) => {
-          console.debug({ guestCredentials });
-          if (!hasSocialCredentials.current) setCredentialsRaw(guestCredentials);
-        });
-      })
-      .catch((error) => console.error('guest authentication failed', error));
-  }, [setCredentialsRaw]);
+      .then((hasSocialAccount) => console.debug({ hasSocialAccount }))
+      .catch((error) => console.error(error));
+  }, [requestGuestCredentials]);
 
   const handleLogoutAll = useCallback(() => {
     try {

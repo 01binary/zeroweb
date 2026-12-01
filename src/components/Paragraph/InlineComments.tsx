@@ -234,8 +234,6 @@ export const InlineComments: FC<InlineCommentsProps> = ({
     user,
     credentials,
     loginError,
-    handleFacebookLogin,
-    handleTwitterLogin,
     handleGoogleLogin,
     handleGithubLogin,
   } = useBlogContext();
@@ -353,9 +351,7 @@ export const InlineComments: FC<InlineCommentsProps> = ({
             <Login
               inline
               {...{
-                handleFacebookLogin,
                 handleGoogleLogin,
-                handleTwitterLogin,
                 handleGithubLogin,
                 loginError,
                 showTipFor,

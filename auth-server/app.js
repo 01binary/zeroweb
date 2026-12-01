@@ -11,12 +11,6 @@ const {
   deleteCognitoUserIdentity,
 } = require('./providers/cognito');
 const {
-  initTwitter,
-  getTwitterRequestToken,
-  getTwitterAccessToken,
-  getTwitterResource,
-} = require('./providers/twitter');
-const {
   initGitHub,
   getGitHubAccessToken,
   getGitHubResource,
@@ -82,61 +76,6 @@ router.delete('/identity', async (req, res) => {
   }
 });
 
-router.post('/twitter/oauth/request_token', async (req, res) => {
-  try {
-    if (!initTwitter()) throw new Error('failed to initialize twitter auth');
-
-    const { oauth_token, oauth_token_secret } = await getTwitterRequestToken();
-    res.json({ oauth_token, oauth_token_secret });
-
-  } catch (error) {
-    console.error('request token endpoint failure', describeError(error));
-    res.status(403).json({ message: error.message });
-  }
-});
-
-router.post('/twitter/oauth/access_token', async (req, res) => {
-  try {
-    if (!initTwitter()) throw new Error('failed to initialize twitter auth');
-
-    const { oauth_token, oauth_token_secret, oauth_verifier } = req.body;
-
-    const {
-      oauth_access_token,
-      oauth_access_token_secret
-    } = await getTwitterAccessToken(
-      oauth_token,
-      oauth_token_secret,
-      oauth_verifier
-    );
-
-    res.json({ oauth_access_token, oauth_access_token_secret });
-
-  } catch ({ errors }) {
-    console.error('access token endpoint failure', describeError(error));
-    res.status(403).json({ errors });
-  }
-});
-
-router.post('/twitter/user', async (req, res) => {
-  try {
-    if (!initTwitter()) throw new Error('failed to initialize twitter auth');
-
-    const { oauth_access_token, oauth_access_token_secret } = req.body;
-
-    const { data } = await getTwitterResource(
-      'https://api.twitter.com/1.1/account/verify_credentials.json',
-      oauth_access_token,
-      oauth_access_token_secret
-    );
-
-    res.status(200).send(data);
-  } catch (error) {
-    console.error('user endpoint failed to retrieve user', describeError(error));
-    res.status(403).json({ message: error.message });
-  }
-});
-
 router.post('/github/oauth/access_token', async (req, res) => {
   try {
     if (!initGitHub()) throw new Error('failed to initialize github auth');
@@ -152,9 +91,9 @@ router.post('/github/oauth/access_token', async (req, res) => {
 
     res.json({ oauth_access_token, oauth_refresh_token });
 
-  } catch ({ errors }) {
+  } catch (error) {
     console.error('access token endpoint failure', describeError(error));
-    res.status(403).json({ errors });
+    res.status(403).json({ errors: error.errors ?? [{ message: error.message }] });
   }
 });
 

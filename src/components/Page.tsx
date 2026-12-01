@@ -147,8 +147,6 @@ const Page: FC<PageProps & PageQuery> = ({
     loginError,
     showCommentsSidebar,
     setShowCommentsSidebar,
-    handleFacebookLogin,
-    handleTwitterLogin,
     handleGoogleLogin,
     handleGithubLogin,
   } = useBlogContext();
@@ -351,9 +349,7 @@ const Page: FC<PageProps & PageQuery> = ({
             inline
             action={'highlight'}
             {...{
-              handleFacebookLogin,
               handleGoogleLogin,
-              handleTwitterLogin,
               handleGithubLogin,
               loginError,
               showTipFor,

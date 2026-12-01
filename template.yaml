@@ -57,27 +57,6 @@ Resources:
             Method: delete
             RestApiId:
               Ref: ApiGateway
-        TwitterRequestToken:
-          Type: Api
-          Properties:
-            Path: /twitter/oauth/request_token
-            Method: post
-            RestApiId:
-              Ref: ApiGateway
-        TwitterAccessToken:
-          Type: Api
-          Properties:
-            Path: /twitter/oauth/access_token
-            Method: post
-            RestApiId:
-              Ref: ApiGateway
-        TwitterUserInfo:
-          Type: Api
-          Properties:
-            Path: /twitter/user
-            Method: post
-            RestApiId:
-              Ref: ApiGateway
         GithubAccessToken:
           Type: Api
           Properties:

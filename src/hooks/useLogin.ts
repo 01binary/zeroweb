@@ -7,8 +7,6 @@ import {
   SetUserHandler,
   User,
 } from '../auth/types';
-import useTwitter from '../auth/useTwitter';
-import useFacebook from '../auth/useFacebook';
 import useGoogle from '../auth/useGoogle';
 import useGitHub from '../auth/useGithub';
 
@@ -77,19 +75,7 @@ export const useLogin = (
     [setCredentialsRaw, requestGuestCredentials]
   );
 
-  const { facebookInit, facebookLogin, facebookLogout } = useFacebook(
-    setUser,
-    setCredentials,
-    setLoginError
-  );
-
   const { googleInit, googleLogin, googleLogout } = useGoogle(
-    setUser,
-    setCredentials,
-    setLoginError
-  );
-
-  const { twitterInit, twitterLogin, twitterLogout } = useTwitter(
     setUser,
     setCredentials,
     setLoginError
@@ -105,15 +91,13 @@ export const useLogin = (
     requestGuestCredentials();
 
     // Start all provider checks in parallel, then resume only the
-    // highest-priority session (Facebook > Google > Twitter > GitHub) so a
+    // highest-priority session (Google > GitHub) so a
     // user signed into several providers doesn't trigger competing logins.
     // Awaiting in priority order resumes as soon as the winner is known,
     // without waiting on slower lower-priority providers.
     const initProviders = async (): Promise<boolean> => {
       const checks = [
-        withTimeout('Facebook', facebookInit),
         withTimeout('Google', googleInit),
-        withTimeout('Twitter', twitterInit),
         withTimeout('GitHub', gitHubInit),
       ];
 
@@ -135,21 +119,9 @@ export const useLogin = (
 
   const handleLogoutAll = useCallback(() => {
     try {
-      facebookLogout();
-    } catch (e) {
-      console.error('failed facebook logout', e);
-    }
-
-    try {
       googleLogout();
     } catch (e) {
       console.error('failed google logout', e);
-    }
-
-    try {
-      twitterLogout();
-    } catch (e) {
-      console.error('failed twitter logout', e);
     }
 
     try {
@@ -159,21 +131,11 @@ export const useLogin = (
     }
 
     return true;
-  }, [facebookLogout, googleLogout, twitterLogout, gitHubLogout]);
-
-  const handleFacebookLogin = useCallback(
-    () => handleLogoutAll() && facebookLogin(),
-    [handleLogoutAll, facebookLogin]
-  );
+  }, [googleLogout, gitHubLogout]);
 
   const handleGoogleLogin = useCallback(
     () => handleLogoutAll() && googleLogin(),
     [handleLogoutAll, googleLogin]
-  );
-
-  const handleTwitterLogin = useCallback(
-    () => handleLogoutAll() && twitterLogin(),
-    [handleLogoutAll, twitterLogin]
   );
 
   const handleGithubLogin = useCallback(
@@ -185,14 +147,8 @@ export const useLogin = (
     if (user) {
       try {
         switch (user.provider) {
-          case Providers.Facebook:
-            facebookLogout();
-            break;
           case Providers.Google:
             googleLogout();
-            break;
-          case Providers.Twitter:
-            twitterLogout();
             break;
           case Providers.GitHub:
             gitHubLogout();
@@ -205,9 +161,7 @@ export const useLogin = (
   };
 
   return {
-    handleFacebookLogin,
     handleGoogleLogin,
-    handleTwitterLogin,
     handleGithubLogin,
     handleLogout,
     loginError,

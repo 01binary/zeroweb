@@ -34,8 +34,6 @@ type BlogContextProps = {
   toggleCommentsSidebar: () => void;
   setUser: SetUserHandler;
   setCredentials: SetCredentialsHandler;
-  handleFacebookLogin: () => void;
-  handleTwitterLogin: () => void;
   handleGoogleLogin: () => void;
   handleGithubLogin: () => void;
   handleLogout: () => void;
@@ -56,8 +54,6 @@ export const BlogContext = createContext<BlogContextProps>({
   setShowCommentsSidebar: () => {},
   toggleCommentsSidebar: () => {},
   setCredentials: () => {},
-  handleFacebookLogin: () => {},
-  handleTwitterLogin: () => {},
   handleGoogleLogin: () => {},
   handleGithubLogin: () => {},
   handleLogout: () => {},

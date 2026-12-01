@@ -12,8 +12,6 @@
 import dayjs from 'dayjs';
 
 export enum Providers {
-  Facebook = 'facebook',
-  Twitter = 'twitter',
   Google = 'google',
   GitHub = 'github',
 }

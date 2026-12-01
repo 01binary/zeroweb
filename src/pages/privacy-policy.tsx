@@ -79,9 +79,9 @@ const PrivacyPolicy: FC = () => (
       <h2>Signing in</h2>
       <p>
         Reading the site and its comments does not require an account. To post
-        comments, highlights, reactions, or votes, you can sign in with Google,
-        Facebook, GitHub, or X (Twitter). When you do, this site receives the
-        following from the provider you choose:
+        comments, highlights, reactions, or votes, you can sign in with Google
+        or GitHub. When you do, this site receives the following from the
+        provider you choose:
       </p>
       <List>
         <li>
@@ -173,13 +173,13 @@ const PrivacyPolicy: FC = () => (
           are disabled if your browser sends a Do Not Track signal.
         </li>
         <li>
-          <strong>Sign-in scripts</strong> from Google and Facebook are loaded
-          to check whether you are already signed in. These providers may set
-          their own cookies under their own privacy policies.
+          <strong>Google sign-in</strong> loads a script from Google to check
+          whether you are already signed in. Google may set its own cookies
+          under its own privacy policy.
         </li>
         <li>
-          <strong>Browser storage</strong>: this site stores sign-in tokens for
-          GitHub and X in cookies, and caches comments in your browser's local
+          <strong>Browser storage</strong>: this site stores your GitHub
+          sign-in token in a cookie, and caches comments in your browser's local
           storage so pages load faster. This data stays on your device.
         </li>
         <li>

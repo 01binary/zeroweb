@@ -114,8 +114,6 @@ const Post: FC<{
     loginError,
     showCommentsSidebar,
     setShowCommentsSidebar,
-    handleFacebookLogin,
-    handleTwitterLogin,
     handleGoogleLogin,
     handleGithubLogin,
   } = useBlogContext();
@@ -423,9 +421,7 @@ const Post: FC<{
             inline
             action={'highlight'}
             {...{
-              handleFacebookLogin,
               handleGoogleLogin,
-              handleTwitterLogin,
               handleGithubLogin,
               loginError,
               showTipFor,

@@ -38,14 +38,20 @@ exports.getGitHubAccessToken = (
     oauthClient.getOAuthAccessToken(
       oauth_token,
       { redirect_uri: GITHUB_REDIRECT_URL },
-      (error, access_token, refresh_token) => {
+      (error, access_token, refresh_token, results) => {
         if (error) {
           console.error('getOAuthAccessToken failure', describeError(error));
           reject(error);
+        } else if (!access_token) {
+          // GitHub reports failures (e.g. bad_verification_code for an expired
+          // or reused code) with HTTP 200 and an error in the response body
+          const message = results?.error_description || results?.error || 'no access token received';
+          console.error('getOAuthAccessToken failure', results?.error);
+          reject(new Error(message));
         } else {
           resolve({
             oauth_access_token: access_token,
-            oauth_refersh_token: refresh_token
+            oauth_refresh_token: refresh_token
           });
         }
       }

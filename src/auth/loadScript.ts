@@ -9,7 +9,7 @@
 |  Copyright(C) 2021 Valeriy Novytskyy
 \*---------------------------------------------------------*/
 
-// Third-party SDKs (Facebook, Google) are frequently blocked by ad blockers,
+// Third-party SDKs (e.g. Google) are frequently blocked by ad blockers,
 // privacy browsers and tracking protection. Never leave callers hanging.
 const SCRIPT_LOAD_TIMEOUT_MS = 8000;
 

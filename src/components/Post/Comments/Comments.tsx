@@ -130,8 +130,6 @@ const Comments: FC<CommentsProps> = ({
     user,
     credentials,
     loginError,
-    handleFacebookLogin,
-    handleTwitterLogin,
     handleGoogleLogin,
     handleGithubLogin,
     handleLogout,
@@ -455,9 +453,7 @@ const Comments: FC<CommentsProps> = ({
       {showLogin && (
         <Login
           {...{
-            handleFacebookLogin,
             handleGoogleLogin,
-            handleTwitterLogin,
             handleGithubLogin,
             loginError,
             showTipFor,

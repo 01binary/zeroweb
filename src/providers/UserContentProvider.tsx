@@ -27,9 +27,7 @@ const UserContentProvider: FC<RouteComponentProps> = ({ children }) => {
   const [credentials, setCredentials] = useState<AWSSignature | null>(null);
   const client = useApiClient(credentials);
   const {
-    handleFacebookLogin,
     handleGoogleLogin,
-    handleTwitterLogin,
     handleGithubLogin,
     handleLogout,
     loginError,
@@ -61,9 +59,7 @@ const UserContentProvider: FC<RouteComponentProps> = ({ children }) => {
         toggleCommentsSidebar,
         setUser,
         setCredentials,
-        handleFacebookLogin,
         handleGoogleLogin,
-        handleTwitterLogin,
         handleGithubLogin,
         handleLogout,
       }}

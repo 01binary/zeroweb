@@ -18,6 +18,7 @@ import PostList from './PostList';
 import Summary from '../../components/Summary';
 import { AllPostsQuery } from '../../types/AllPostsQuery';
 import { Pagination, PaginationProps } from './Pagination';
+import PrivacyFooter from '../PrivacyFooter';
 
 const Container = styled.main`
   padding-bottom: calc(${(props) => props.theme.spacing} * 3.5);
@@ -63,6 +64,8 @@ const PostIndex: FC<IndexQuery> = ({
         previousPagePath,
       }}
     />
+
+    <PrivacyFooter />
   </Container>
 );
 

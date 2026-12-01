@@ -72,7 +72,7 @@ const About: FC<PageQuery> = ({ data }) => (
     <Sidebar>
       <SocialLinks
         userName="Valeriy Novytskyy"
-        linkedin="https://www.linkedin.com/in/valeriy-n-2967487"
+        linkedin="https://www.linkedin.com/in/valeriy-novytskyy-2967487/"
         stack_overflow="https://stackoverflow.com/users/3727395/valeriy-novytskyy"
         github="https://github.com/01binary"
       />

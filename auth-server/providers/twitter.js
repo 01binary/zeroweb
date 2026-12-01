@@ -1,3 +1,4 @@
+const { describeError } = require('../describeError');
 const oauth = require('oauth');
 
 const TWITTER_CONSUMER_KEY = process.env.TWITTER_CONSUMER_KEY;
@@ -26,7 +27,7 @@ exports.initTwitter = () => {
     return true;
 
   } catch (error) {
-    console.error('twitter initialization failed', error);
+    console.error('twitter initialization failed', describeError(error));
     return false;
   }
 };
@@ -35,7 +36,7 @@ exports.getTwitterRequestToken = () => (
   new Promise((resolve, reject) => {
     oauthClient.getOAuthRequestToken((error, oauth_token, oauth_token_secret, results) => {
       if (error) {
-        console.error('getOAuthRequestToken failure', error);
+        console.error('getOAuthRequestToken failure', describeError(error));
         reject(error);
       } else {
         resolve({ oauth_token, oauth_token_secret, results });
@@ -56,7 +57,7 @@ exports.getTwitterAccessToken = (
       oauth_verifier,
       (error, oauth_access_token, oauth_access_token_secret, results) => {
         if (error) {
-          console.error('getOAuthAccessToken failure', error);
+          console.error('getOAuthAccessToken failure', describeError(error));
           reject(error);
         } else {
           resolve({ oauth_access_token, oauth_access_token_secret, results });
@@ -78,7 +79,7 @@ exports.getTwitterResource = (
       oauth_access_token_secret,
       (error, data, response) => {
         if (error) {
-          console.error('get resource failure', error);
+          console.error('get resource failure', describeError(error));
           reject(error);
         } else {
           resolve({ data, response });
@@ -106,7 +107,7 @@ exports.validateTwitterToken = async (access_token, access_token_secret) => (
         })
         .catch((error) => reject(error));
     } catch (error) {
-      console.error('validateTwitterToken failure', error);
+      console.error('validateTwitterToken failure', describeError(error));
       reject(error);
     }
   })

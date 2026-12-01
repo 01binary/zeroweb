@@ -1,3 +1,4 @@
+const { describeError } = require('../describeError');
 const AWS = require('aws-sdk');
 
 const IDENTITY_POOL_ID = process.env.IDENTITY_POOL_ID;
@@ -15,7 +16,7 @@ exports.initCognito = () => {
     return true;
 
   } catch (error) {
-    console.error('cognito initialization failed', error);
+    console.error('cognito initialization failed', describeError(error));
     return false;
   }
 };
@@ -30,7 +31,7 @@ const getGuestIdentity = () => (
       },
       (error, data) => {
         if (error) {
-          console.error('getId failed with', error);
+          console.error('getId failed with', describeError(error));
           reject(error);
         } else {
           const { IdentityId } = data;
@@ -48,7 +49,7 @@ const getGuestCredentials = (IdentityId) => (
     },
     (error, data) => {
       if (error) {
-        console.error('getCredentialsForIdentity failed with', error);
+        console.error('getCredentialsForIdentity failed with', describeError(error));
         reject(error);
       } else {
         const {
@@ -86,7 +87,7 @@ const getUserIdentity = (
     },
     (error, data) => {
       if (error) {
-        console.error('getOpenIdTokenForDeveloperIdentity failed with', error);
+        console.error('getOpenIdTokenForDeveloperIdentity failed with', describeError(error));
         reject(error);
       } else {
         resolve(data);
@@ -108,7 +109,7 @@ const getUserCredentials = (
     },
     (error, data) => {
       if (error) {
-        console.error('getCredentialsForIdentity failed with', error);
+        console.error('getCredentialsForIdentity failed with', describeError(error));
         reject(error);
       } else {
         const {
@@ -139,7 +140,7 @@ const deleteUserIdentity = (IdentityId) => (
     },
     (error, data) => {
       if (error) {
-        console.error('deleteIdentities failed with', error);
+        console.error('deleteIdentities failed with', describeError(error));
         reject(error);
       } else {
         const { UnprocessedIdentityIds } = data;

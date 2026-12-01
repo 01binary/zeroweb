@@ -1,3 +1,4 @@
+const { describeError } = require('./describeError');
 const express = require('express');
 const serverless = require('serverless-http');
 const cors = require('cors');
@@ -52,7 +53,7 @@ router.post('/token', async (req, res) => {
       res.status(200).json(guestRes);
     }
   } catch (error) {
-    console.error('token endpoint failure', error);
+    console.error('token endpoint failure', describeError(error));
     res.status(403).json({ message: error.message });
   }
 });
@@ -76,7 +77,7 @@ router.delete('/identity', async (req, res) => {
     res.status(200).json({ identityId: IdentityId });
 
   } catch (error) {
-    console.error('delete endpoint failure', error);
+    console.error('delete endpoint failure', describeError(error));
     res.status(403).json({ message: error.message });
   }
 });
@@ -89,7 +90,7 @@ router.post('/twitter/oauth/request_token', async (req, res) => {
     res.json({ oauth_token, oauth_token_secret });
 
   } catch (error) {
-    console.error('request token endpoint failure', error);
+    console.error('request token endpoint failure', describeError(error));
     res.status(403).json({ message: error.message });
   }
 });
@@ -112,7 +113,7 @@ router.post('/twitter/oauth/access_token', async (req, res) => {
     res.json({ oauth_access_token, oauth_access_token_secret });
 
   } catch ({ errors }) {
-    console.error('access token endpoint failure', error);
+    console.error('access token endpoint failure', describeError(error));
     res.status(403).json({ errors });
   }
 });
@@ -131,7 +132,7 @@ router.post('/twitter/user', async (req, res) => {
 
     res.status(200).send(data);
   } catch (error) {
-    console.error('user endpoint failed to retrieve user', error);
+    console.error('user endpoint failed to retrieve user', describeError(error));
     res.status(403).json({ message: error.message });
   }
 });
@@ -152,7 +153,7 @@ router.post('/github/oauth/access_token', async (req, res) => {
     res.json({ oauth_access_token, oauth_refresh_token });
 
   } catch ({ errors }) {
-    console.error('access token endpoint failure', error);
+    console.error('access token endpoint failure', describeError(error));
     res.status(403).json({ errors });
   }
 });
@@ -170,7 +171,7 @@ router.post('/github/user', async (req, res) => {
 
     res.status(200).send(data);
   } catch (error) {
-    console.error('user endpoint failed to retrieve user', error);
+    console.error('user endpoint failed to retrieve user', describeError(error));
     res.status(403).json({ message: error.message });
   }
 });

@@ -1,3 +1,4 @@
+const { describeError } = require('../describeError');
 const oauth = require('oauth');
 const axios = require('axios');
 
@@ -25,7 +26,7 @@ exports.initGitHub = () => {
     return true;
 
   } catch (error) {
-    console.error('github initialization failed', error);
+    console.error('github initialization failed', describeError(error));
     return false;
   }
 };
@@ -39,7 +40,7 @@ exports.getGitHubAccessToken = (
       { redirect_uri: GITHUB_REDIRECT_URL },
       (error, access_token, refresh_token) => {
         if (error) {
-          console.error('getOAuthAccessToken failure', error);
+          console.error('getOAuthAccessToken failure', describeError(error));
           reject(error);
         } else {
           resolve({
@@ -85,7 +86,7 @@ exports.validateGitHubToken = async (access_token) => (
         })
         .catch((error) => reject(error));
     } catch (error) {
-      console.error('validateGitHubToken failure', error);
+      console.error('validateGitHubToken failure', describeError(error));
       reject(error);
     }
   })

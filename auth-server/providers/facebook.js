@@ -1,3 +1,4 @@
+const { describeError } = require('../describeError');
 const axios = require('axios');
 
 const FACEBOOK_CLIENT_ID = process.env.FACEBOOK_CLIENT_ID;
@@ -14,13 +15,13 @@ exports.validateFacebookToken = async (token) => (
       })
       .then(({ data: { data: { is_valid, user_id, error }}}) => {
         if (is_valid === false && error) {
-          console.error('invalid facebook token', token, error.message);
+          console.error('invalid facebook token', error.message);
         }
 
         resolve({ id: user_id, valid: is_valid });
       })
       .catch((error) => {
-        console.error('validateFacebookToken failed with', error);
+        console.error('validateFacebookToken failed with', describeError(error));
         reject(error);
       })
   })

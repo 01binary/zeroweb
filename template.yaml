@@ -18,7 +18,7 @@ Resources:
     Properties:
       FunctionName: zeroweb-api
       Handler: graphql.handler
-      Runtime: nodejs14.x
+      Runtime: nodejs24.x
       CodeUri: ./api-server
       Policies:
         - AmazonDynamoDBFullAccess
@@ -37,7 +37,7 @@ Resources:
     Properties:
       FunctionName: zeroweb-auth
       Handler: app.handler
-      Runtime: nodejs14.x
+      Runtime: nodejs24.x
       CodeUri: ./auth-server
       Policies:
         - AmazonCognitoDeveloperAuthenticatedIdentities

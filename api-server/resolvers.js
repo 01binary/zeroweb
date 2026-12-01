@@ -1,7 +1,7 @@
 const {
   AuthenticationError,
   UserInputError,
-} = require("apollo-server");
+} = require("apollo-server-lambda");
 const {
   getComments,
   getComment,
